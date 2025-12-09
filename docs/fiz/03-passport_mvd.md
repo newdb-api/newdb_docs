@@ -1,3 +1,15 @@
+---
+title: "passport_mvd — проверка паспорта РФ на действительность"
+description: "Метод NEWDB passport_mvd подтверждает действительность паспорта РФ по серии, номеру и ФИО через базы МВД."
+meta:
+  - name: keywords
+    content: "NEWDB API, passport_mvd, проверка паспорта, МВД, верификация личности"
+  - property: og:title
+    content: "Проверка паспорта РФ — метод passport_mvd"
+  - property: og:description
+    content: "Спецификация запроса, заголовков и ответов метода passport_mvd для подтверждения действительности паспорта."
+---
+
 # passport_mvd — Проверка паспорта РФ на действительность
 
 POST `https://api.newdb.net/v2`
@@ -48,7 +60,7 @@ X-API-KEY: YOUR_TOKEN
     "method": "passport_mvd"
   },
   "webhook": "https://webhook_url/",
-  "requestId": "19342f89-2916-4779-b59d-43c012f1a781"
+  "requestId": "00000000-0000-4000-9000-000000000001"
 }
 ```
 
@@ -62,13 +74,13 @@ X-API-KEY: YOUR_TOKEN
         "firstname": "Петр",
         "lastname": "Иванов",
     },
-    "requestId": "32ec1efd-3f6a-76a2-9c4b-68cbf4b52089",
-    "token": "6fa1aa70-ecfe-41f5-b56e-d9da2b79fc90",
+    "requestId": "00000000-0000-4000-9000-000000000002",
+    "token": "00000000-0000-4000-9000-000000000003",
     "tasks": 203,
     "is_repeat": false,
     "results": {
         "passport_mvd": {
-            "taskId": "a8e29673-2978-4e28-95a1-a42d0ad4328e",
+            "taskId": "00000000-0000-4000-9000-000000000004",
             "dateupdated": "2025-11-05 08:49:13",
             "result": {
                 "status": 200,
@@ -85,6 +97,9 @@ X-API-KEY: YOUR_TOKEN
     "datecreated": "2025-11-02 22:48:00"
 }
 ```
+
+
+
 
 ## x-ai (метаданные для AI)
 ```json

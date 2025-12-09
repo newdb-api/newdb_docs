@@ -1,3 +1,15 @@
+---
+title: "fssp_person — проверка физлица по базе ФССП"
+description: "API метод NEWDB fssp_person: поиск исполнительных производств по ФИО, дате рождения и региону в базе ФССП."
+meta:
+  - name: keywords
+    content: "NEWDB API, fssp_person, ФССП, проверка должников, исполнительные производства"
+  - property: og:title
+    content: "Проверка физлица по базе ФССП — метод fssp_person"
+  - property: og:description
+    content: "Описание запроса, схемы и ответа метода fssp_person для поиска исполнительных производств."
+---
+
 # fssp_person — Проверка ФЛ по базе ФССП
 
 POST `https://api.newdb.net/v2`
@@ -45,7 +57,7 @@ X-API-KEY: YOUR_TOKEN
     "regioncode": 66
   },
   "webhook": "https://your.host/webhook",
-  "requestId": "19342f89-2916-4779-b59d-43c012f1a781"
+  "requestId": "00000000-0000-4000-9000-000000000001"
 }
 ```
 
@@ -62,14 +74,14 @@ X-API-KEY: YOUR_TOKEN
     "regioncode": 66
   },
   "webhook": "https://your.host/webhook",
-  "requestId": "3122f8c9-08ff-439a-8550-54ca099e3124",
+  "requestId": "00000000-0000-4000-9000-000000000002",
   "datecreated": "2025-11-09 23:58:38",
   "state": "complete",
   "tasks": 1,
   "is_repeat": false,
   "results": {
     "fssp_person": {
-      "taskId": "eeaaac06-aacc-45d9-964a-431022fe2fdd",
+      "taskId": "00000000-0000-4000-9000-000000000003",
       "dateupdated": "2025-11-09 20:59:43",
       "result": {
         "status": 200,
@@ -172,12 +184,12 @@ X-API-KEY: YOUR_TOKEN
           "webhook": "https://your.host/webhook"
         },
         "response": {
-          "requestId": "3122f8c9-08ff-439a-8550-54ca099e3124",
+          "requestId": "00000000-0000-4000-9000-000000000002",
           "datecreated": "2025-11-09 23:58:38",
           "state": "complete",
           "results": {
             "fssp_person": {
-              "taskId": "eeaaac06-aacc-45d9-964a-431022fe2fdd",
+              "taskId": "00000000-0000-4000-9000-000000000003",
               "dateupdated": "2025-11-09 20:59:43",
               "result": {
                 "status": 200,

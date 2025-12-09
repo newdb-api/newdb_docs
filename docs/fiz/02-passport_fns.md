@@ -1,3 +1,15 @@
+---
+title: "passport_fns — проверка паспорта и ИНН через ФНС"
+description: "Метод NEWDB passport_fns для проверки паспорта РФ и поиска ИНН физлица через сервисы Федеральной налоговой службы."
+meta:
+  - name: keywords
+    content: "NEWDB API, passport_fns, ФНС, проверка паспорта, ИНН"
+  - property: og:title
+    content: "Проверка паспорта и ИНН через ФНС — метод passport_fns"
+  - property: og:description
+    content: "JSON-схема запроса и ответы метода passport_fns для получения ИНН по паспортным данным."
+---
+
 # passport_fns — Проверка  паспорта/ИНН через ФНС
 
 POST `https://api.newdb.net/v2`
@@ -24,7 +36,7 @@ X-API-KEY: <your_token>
     "method": "passport_fns"
   },
   "webhook": "https://webhook_url/",
-  "requestId": "19342f89-2916-4779-b59d-43c012f1a781"
+  "requestId": "00000000-0000-4000-9000-000000000001"
 }
 ```
 
@@ -48,7 +60,7 @@ X-API-KEY: YOUR_TOKEN
 "method":"passport_fns"
 },
 "webhook":"https://webhook_url/",
-"requestId":"19342f89-2916-4779-b59d-43c012f1a781"
+"requestId":"00000000-0000-4000-9000-000000000001"
 }
 ```
 
@@ -133,7 +145,7 @@ X-API-KEY: YOUR_TOKEN
             "method": "passport_fns"
           },
           "webhook": "https://webhook_url/",
-          "requestId": "19342f89-2916-4779-b59d-43c012f1a781"
+          "requestId": "00000000-0000-4000-9000-000000000001"
         },
         "response_success": {
           "state": "complete",
