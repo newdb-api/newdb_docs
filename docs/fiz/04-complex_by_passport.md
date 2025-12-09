@@ -1,3 +1,14 @@
+---
+title: "complex_by_passport — комплексная проверка по паспорту"
+description: "Метод NEWDB complex_by_passport объединяет проверки МВД, ФНС и ФССП для полного анализа физлица по данным паспорта."
+meta:
+  - name: keywords
+    content: "NEWDB API, complex_by_passport, композитная проверка, ФНС, МВД, ФССП"
+  - property: og:title
+    content: "Комплексная проверка по паспорту — метод complex_by_passport"
+  - property: og:description
+    content: "Единый API запрос, объединяющий проверки паспорта, ИНН и исполнительных производств."
+---
 
 # complex_by_passport — Комплексная проверка по данным паспорта
 
@@ -92,22 +103,22 @@ X-API-KEY: YOUR_TOKEN
     "fssp_person": {
       "status": "complete",
       "error": null,
-      "requestId": "c8916c2c-349c-4d6e-819c-76603b27fd04"
+      "requestId": "00000000-0000-4000-9000-000000000001"
     },
     "passport_mvd": {
       "status": "complete",
       "error": null,
-      "requestId": "5d37cf3f-b8be-49e1-b9de-dc9d9269b916"
+      "requestId": "00000000-0000-4000-9000-000000000002"
     },
     "passport_fns": {
       "status": "complete",
       "error": null,
-      "requestId": "d3efeede-4d6a-494e-ade0-99a83cd0220a"
+      "requestId": "00000000-0000-4000-9000-000000000003"
     }
   },
   "results": {
     "passport_fns": {
-      "taskId": "1c1ccaab-9c8a-458c-9fdb-46c2288e01d7",
+      "taskId": "00000000-0000-4000-9000-000000000004",
       "result": {
         "status": 200,
         "data": [
@@ -119,7 +130,7 @@ X-API-KEY: YOUR_TOKEN
       "dateupdated": "2025-11-28 17:07:20"
     },
     "passport_mvd": {
-      "taskId": "d6327b35-22c7-4e2b-b308-48e2ca8eef8a",
+      "taskId": "00000000-0000-4000-9000-000000000005",
       "dateupdated": "2025-11-28 17:07:36",
       "result": {
         "status": 200,
@@ -131,7 +142,7 @@ X-API-KEY: YOUR_TOKEN
       }
     },
     "fssp_person": {
-      "taskId": "0acb4ac8-abb2-4600-a250-396de8fc6799",
+      "taskId": "00000000-0000-4000-9000-000000000006",
       "dateupdated": "2025-11-28 17:07:39",
       "result": {
         "status": 200,
