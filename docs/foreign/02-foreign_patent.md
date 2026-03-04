@@ -1,21 +1,21 @@
 ---
-title: "foreign_patent — проверка патента"
-description: "Метод NEWDB foreign_patent для проверки патента иностранного гражданина по данным документа и ФИО."
+title: "patent_msk — проверка патента"
+description: "Метод NEWDB patent_msk для проверки статуса патента иностранного гражданина в Москве."
 canonical_url: https://newdb.net/docs/foreign/02-foreign_patent/
 meta:
   - name: keywords
-    content: "NEWDB API, foreign_patent, патент, иностранные граждане, проверка документов"
+    content: "NEWDB API, patent_msk, патент, иностранные граждане, Москва"
   - property: og:title
-    content: "Проверка патента иностранного гражданина — метод foreign_patent"
+    content: "Проверка патента в Москве — метод patent_msk"
   - property: og:description
-    content: "Описание запроса, схемы и ответа метода foreign_patent для проверки патента."
+    content: "Описание запроса, схемы и ответа метода patent_msk."
 ---
 
-# foreign_patent — Патент
+# patent_msk — Патент (Москва)
 
 POST `https://api.newdb.net/v2`
 
-Метод выполняет проверку патента иностранного гражданина по данным документа и ФИО.
+Метод выполняет проверку статуса патента иностранного гражданина в Москве.
 
 ## Заголовки
 ```
@@ -27,51 +27,61 @@ X-API-KEY: <your_token>
 ```json
 {
   "params": {
-    "method": "foreign_patent",
-    "doctype": "patent",
+    "method": "patent_msk",
     "firstname": "string",
     "lastname": "string",
     "secondname": "string",
-    "doc_seria": "string",
-    "doc_number": "string",
     "id_doc_seria": "string",
     "id_doc_number": "string",
-    "blank_seria": "string",
-    "blank_number": "string",
-    "dob": "YYYY-MM-DD",
+    "citizenship": "string (optional)",
     "country": "ru"
   },
   "requestId": "optional-string"
 }
 ```
 
-
 ## Пояснения к полям
-- `doc_seria` и `doc_number` — реквизиты документа, который проверяем.
-- `blank_seria` и `blank_number` — серия и номер бланка.
+- `firstname`, `lastname`, `secondname` — ФИО заявителя.
 - `id_doc_seria` и `id_doc_number` — серия и номер документа, удостоверяющего личность.
+- `citizenship` — гражданство (например, `Узбекистан`).
+Если поле не передано, выполняется проверка по трем странам: `Узбекистан`, `Таджикистан`, `Кыргызстан`.
+- `country` — страна запроса (`ru`). Если поле не передано, используется `ru`.
+
+## Справочник citizenship
+- Поле `citizenship` принимает строковое значение страны из справочника стран формы проверки.
+- Рекомендуемые значения для проверки патента: `Узбекистан`, `Таджикистан`, `Кыргызстан`.
+- Если `citizenship` не передано, проверка выполняется автоматически по трем странам:
+`Узбекистан`, `Таджикистан`, `Кыргызстан`.
+
+Пример элемента справочника (HTML `select`):
+
+```html
+<select name="citizenship" id="citizenship">
+  <option value="-1"></option>
+  <option value="102316">Узбекистан</option>
+  <option value="102239">Таджикистан</option>
+  <option value="139762">Кыргызстан</option>
+  <option value="102197">Россия</option>
+  <option value="102223">Украина</option>
+  <option value="102213">Казахстан</option>
+  <option value="102404">Киргизия</option>
+  <option value="102370">Соединенные Штаты</option>
+  <option value="102244">Германия</option>
+  <option value="102447">Франция</option>
+</select>
+```
 
 ## Пример запроса
-```http
-POST /v2 HTTP/1.1
-Host: api.newdb.net
-Content-Type: application/json
-X-API-KEY: YOUR_TOKEN
-
+```json
 {
   "params": {
-    "method": "foreign_patent",
-    "doctype": "patent",
-    "firstname": "Рустам",
-    "lastname": "Каримов",
-    "secondname": "Алишер Угли",
-    "doc_seria": "82",
-    "doc_number": "0000000001",
+    "method": "patent_msk",
+    "firstname": "Алишер",
+    "lastname": "Рахимов",
+    "secondname": "Саидович",
     "id_doc_seria": "FA",
-    "id_doc_number": "0000001",
-    "blank_seria": "РР",
-    "blank_number": "0000001",
-    "dob": "1985-12-01",
+    "id_doc_number": "0000003",
+    "citizenship": "Узбекистан",
     "country": "ru"
   },
   "requestId": "00000000-0000-4000-9000-000000000001"
@@ -82,36 +92,33 @@ X-API-KEY: YOUR_TOKEN
 ```json
 {
   "params": {
-    "method": "foreign_patent",
-    "doctype": "patent",
-    "firstname": "Рустам",
-    "lastname": "Каримов",
-    "secondname": "Алишер Угли",
-    "doc_seria": "82",
-    "doc_number": "0000000001",
+    "method": "patent_msk",
+    "firstname": "Алишер",
+    "lastname": "Рахимов",
+    "secondname": "Саидович",
     "id_doc_seria": "FA",
-    "id_doc_number": "0000001",
-    "blank_seria": "РР",
-    "blank_number": "0000001",
-    "dob": "1985-12-01",
+    "id_doc_number": "0000003",
+    "citizenship": "Узбекистан",
     "country": "ru",
-    "newdb_qid": "EJcZIIORoom9MygC"
+    "newdb_qid": "ENkjILTX38_LMygB"
   },
   "requestId": "00000000-0000-4000-9000-000000000001",
-  "datecreated": "2026-01-18 15:50:50",
+  "datecreated": "2026-03-04 20:49:17",
   "state": "complete",
-  "balance": 9874,
+  "balance": 9811,
   "tasks": 1,
   "is_repeat": false,
   "results": {
-    "foreign_patent": {
+    "patent_msk": {
       "taskId": "00000000-0000-4000-9000-000000000002",
-      "dateupdated": "2026-01-18 15:51:20",
+      "dateupdated": "2026-03-04 20:49:36",
       "result": {
         "status": 200,
         "data": [
           {
-            "doc_status": "Данные не найдены"
+            "citizenship": "Узбекистан",
+            "message": "Срок действия Вашего патента истек 26.08.2025 Для работы в Москве необходимо оформить новый патент.",
+            "status": "expired"
           }
         ]
       }
@@ -120,26 +127,28 @@ X-API-KEY: YOUR_TOKEN
 }
 ```
 
+## Статус в ответе
+- `status: "expired"` — срок действия патента истек.
+- `status: "not_found"` — патент не найден.
+- `status: "valid"` — патент действителен.
+
+Поле `captcha_failed` в ответе не используется.
+
 ## x-ai (метаданные для AI)
 ```json
 {
   "tools": [
     {
-      "name": "foreign_patent",
-      "description": "Проверка патента иностранного гражданина по данным документа и ФИО.",
+      "name": "patent_msk",
+      "description": "Проверка статуса патента иностранного гражданина в Москве.",
       "input_schema": {
-        "method": "string (foreign_patent)",
-        "doctype": "string (patent)",
+        "method": "string (patent_msk)",
         "firstname": "string",
         "lastname": "string",
         "secondname": "string",
-        "doc_seria": "string",
-        "doc_number": "string",
         "id_doc_seria": "string",
         "id_doc_number": "string",
-        "blank_seria": "string",
-        "blank_number": "string",
-        "dob": "string (YYYY-MM-DD)",
+        "citizenship": "string (optional)",
         "country": "string (ru)",
         "requestId": "string (optional)"
       },
@@ -148,14 +157,16 @@ X-API-KEY: YOUR_TOKEN
         "datecreated": "string (YYYY-MM-DD HH:MM:SS)",
         "state": "string (complete|processing|error)",
         "results": {
-          "foreign_patent": {
+          "patent_msk": {
             "taskId": "string",
             "dateupdated": "string (YYYY-MM-DD HH:MM:SS)",
             "result": {
               "status": "number (HTTP status)",
               "data": [
                 {
-                  "doc_status": "string"
+                  "citizenship": "string",
+                  "message": "string",
+                  "status": "string (expired|not_found|valid)"
                 }
               ]
             }
@@ -165,18 +176,13 @@ X-API-KEY: YOUR_TOKEN
       "example": {
         "request": {
           "params": {
-            "method": "foreign_patent",
-            "doctype": "patent",
-            "firstname": "Рустам",
-            "lastname": "Каримов",
-            "secondname": "Алишер Угли",
-            "doc_seria": "82",
-            "doc_number": "0000000001",
+            "method": "patent_msk",
+            "firstname": "Алишер",
+            "lastname": "Рахимов",
+            "secondname": "Саидович",
             "id_doc_seria": "FA",
-            "id_doc_number": "0000001",
-            "blank_seria": "РР",
-            "blank_number": "0000001",
-            "dob": "1985-12-01",
+            "id_doc_number": "0000003",
+            "citizenship": "Узбекистан",
             "country": "ru"
           },
           "requestId": "00000000-0000-4000-9000-000000000001"
@@ -185,12 +191,14 @@ X-API-KEY: YOUR_TOKEN
           "requestId": "00000000-0000-4000-9000-000000000001",
           "state": "complete",
           "results": {
-            "foreign_patent": {
+            "patent_msk": {
               "result": {
                 "status": 200,
                 "data": [
                   {
-                    "doc_status": "Данные не найдены"
+                    "citizenship": "Узбекистан",
+                    "message": "Срок действия Вашего патента истек 26.08.2025 Для работы в Москве необходимо оформить новый патент.",
+                    "status": "expired"
                   }
                 ]
               }
@@ -201,6 +209,6 @@ X-API-KEY: YOUR_TOKEN
       "headers_required": ["X-API-KEY"]
     }
   ],
-  "policy": "Если пользователь просит проверить патент иностранного гражданина — используйте метод foreign_patent и верните статус по документу."
+  "policy": "Если пользователь просит проверить патент в Москве — используйте метод patent_msk и верните статус по документу."
 }
 ```
