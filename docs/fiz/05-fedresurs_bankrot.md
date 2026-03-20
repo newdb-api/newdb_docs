@@ -1,17 +1,17 @@
 ---
-title: "fedresurs_bankrot — проверка на банкротство через ЕФРСБ"
-description: "Метод NEWDB fedresurs_bankrot ищет сведения о банкротстве физлица в Едином федеральном реестре сведений о банкротстве."
+title: "bankrot_person — банкротство физлица через ЕФРСБ"
+description: "Метод NEWDB bankrot_person ищет сведения о банкротстве физического лица в Едином федеральном реестре сведений о банкротстве."
 canonical_url: https://newdb.net/docs/fiz/05-fedresurs_bankrot/
 meta:
   - name: keywords
-    content: "NEWDB API, fedresurs_bankrot, ЕФРСБ, банкротство, проверка физлица"
+    content: "NEWDB API, bankrot_person, ЕФРСБ, банкротство, проверка физлица"
   - property: og:title
-    content: "Проверка банкротства физлица — метод fedresurs_bankrot"
+    content: "Проверка банкротства физлица — метод bankrot_person"
   - property: og:description
     content: "Получите статусы дел и публикации ЕФРСБ по ИНН физического лица через API NEWDB."
 ---
 
-# fedresurs_bankrot — Проверка на банкротство (Федресурс)
+# bankrot_person — Проверка на банкротство физлица (Федресурс)
 
 POST `https://api.newdb.net/v2`
 
@@ -35,7 +35,7 @@ X-API-KEY: <your_token>
   "params": {
     "innfiz": "string (ИНН физ. лица)",
     "country": "string (ru)",
-    "method": "fedresurs_bankrot"
+    "method": "bankrot_person"
   },
   "webhook": "https://your.host/whook",
   "requestId": "optional-string"
@@ -56,7 +56,7 @@ X-API-KEY: YOUR_TOKEN
   "params": {
     "innfiz": "773456789012",
     "country": "ru",
-    "method": "fedresurs_bankrot"
+    "method": "bankrot_person"
   },
   "requestId": "00000000-0000-4000-9000-000000000001"
 }
@@ -75,9 +75,9 @@ X-API-KEY: YOUR_TOKEN
         "newdb_qid": "EOAIIPOM7p-vMygB"
     },
     "requestId": "00000000-0000-4000-9000-000000000001",
-    "datecreated": "2025-12-06 17:05:34",
+    "datecreated": "2026-01-02 15:26:52",
     "state": "complete",
-    "balance": 9933,
+    "balance": 9893,
     "tasks": 1,
     "is_repeat": false,
     "results": {
@@ -89,22 +89,22 @@ X-API-KEY: YOUR_TOKEN
                         "bankruptcy": [
                             {
                                 "case_number": "А00-0000/2017",
-                                "case_url": "/legalcases/00000000-0000-4000-9000-000000000002",
+                                "case_url": "https://fedresurs.ru/legalcases/00000000-0000-0000-0000-000000000000",
                                 "status": "Производство по делу завершено",
                                 "messages": [
                                     {
                                         "message_info": "1000001 от 20.02.2018",
-                                        "url": "/bankruptmessages/00000000-0000-4000-9000-000000000003",
+                                        "url": "https://fedresurs.ru/bankruptmessages/00000000-0000-0000-0000-000000000000",
                                         "type": "Сообщение о судебном акте"
                                     },
                                     {
                                         "message_info": "1000002 от 23.01.2018",
-                                        "url": "/bankruptmessages/00000000-0000-4000-9000-000000000004",
+                                        "url": "https://fedresurs.ru/bankruptmessages/00000000-0000-0000-0000-000000000000",
                                         "type": "Сообщение о собрании кредиторов"
                                     },
                                     {
                                         "message_info": "1000003 от 14.11.2017",
-                                        "url": "/bankruptmessages/00000000-0000-4000-9000-000000000005",
+                                        "url": "https://fedresurs.ru/bankruptmessages/00000000-0000-0000-0000-000000000000",
                                         "type": "Уведомление о получении требований кредитора"
                                     }
                                 ]
@@ -112,13 +112,14 @@ X-API-KEY: YOUR_TOKEN
                         ],
                         "commmon": {
                             "type": "person",
-                            "name_or_fio": "Иванов Иван Иванович",    "inn": "773456789012",
+                            "name_or_fio": "Смирнова Анна Сергеевна",
+                            "inn": "773456789012",
                             "reg_number_type": "ОГРНИП",
                             "reg_number": "300000000000001",
                             "activity": "Торговля розничная, осуществляемая непосредственно при помощи информационно-коммуникационной сети Интернет",
                             "address": null,
                             "status": null,
-                            "details_url": "/persons/00000000-0000-4000-9000-000000000006"
+                            "details_url": "https://fedresurs.ru/persons/00000000-0000-0000-0000-000000000000"
                         },
                         "encumbrances": [],
                         "publications": [
@@ -126,29 +127,80 @@ X-API-KEY: YOUR_TOKEN
                                 "category": "О лице",
                                 "number_date": "1000001 от 20.02.2018",
                                 "title": "Сообщение о судебном акте. о завершении реализации имущества гражданина",
-                                "url": "/bankruptmessages/00000000-0000-4000-9000-000000000003"
+                                "url": "https://fedresurs.ru/bankruptmessages/00000000-0000-0000-0000-000000000000"
                             },
                             {
                                 "category": "О лице",
                                 "number_date": "1000002 от 23.01.2018",
                                 "title": "Сообщение о собрании кредиторов",
-                                "url": "/bankruptmessages/00000000-0000-4000-9000-000000000004"
+                                "url": "https://fedresurs.ru/bankruptmessages/00000000-0000-0000-0000-000000000000"
                             },
                             {
                                 "category": "О лице",
                                 "number_date": "1000003 от 14.11.2017",
                                 "title": "Уведомление о получении требований кредитора",
-                                "url": "/bankruptmessages/00000000-0000-4000-9000-000000000005"
+                                "url": "https://fedresurs.ru/bankruptmessages/00000000-0000-0000-0000-000000000000"
                             }
                         ]
                     }
                 ]
             },
-            "taskId": "00000000-0000-4000-9000-000000000007",
-            "dateupdated": "2025-12-06 17:05:55"
+            "taskId": "00000000-0000-4000-9000-000000000002",
+            "dateupdated": "2026-01-02 15:27:12"
         }
     }
 }
 ```
 
 ---
+
+## Поля результата `results.bankrot_person.result.data[]`
+
+| Поле | Описание |
+|------|----------|
+| `bankruptcy` | Список дел о банкротстве, их статусов и связанных сообщений |
+| `commmon` | Карточка физлица или ИП из источника |
+| `encumbrances` | Обременения, если они найдены |
+| `publications` | Публикации по лицу в ЕФРСБ |
+
+## x-ai (метаданные для AI)
+
+```json
+{
+  "tools": [
+    {
+      "name": "bankrot_person",
+      "description": "Проверка сведений о банкротстве физического лица или ИП по ИНН через Федресурс.",
+      "input_schema": {
+        "innfiz": "string — ИНН физического лица, 12 цифр",
+        "country": "string (ru)",
+        "method": "string (bankrot_person)",
+        "webhook": "string (URL, optional)",
+        "requestId": "string (optional)"
+      },
+      "output_schema": {
+        "state": "string (complete|processing|error)",
+        "results": {
+          "bankrot_person": {
+            "taskId": "string",
+            "dateupdated": "string (YYYY-MM-DD HH:MM:SS)",
+            "result": {
+              "status": "number (HTTP status)",
+              "data": [
+                {
+                  "bankruptcy": "array — дела о банкротстве",
+                  "commmon": "object — карточка лица",
+                  "encumbrances": "array — обременения",
+                  "publications": "array — публикации"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "headers_required": ["X-API-KEY"]
+    }
+  ],
+  "policy": "Если пользователь хочет проверить банкротство физлица или ИП по ИНН, используй метод bankrot_person."
+}
+```
