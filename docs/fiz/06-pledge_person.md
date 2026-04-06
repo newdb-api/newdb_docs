@@ -53,7 +53,7 @@ X-API-KEY: YOUR_TOKEN
     "lastname": "Петров",
     "secondname": "Андреевич",
     "country": "ru",
-    "datebirth": "1985-05-10",
+    "dob": "1985-05-10",
     "method": "pledge_person"
   },
   "requestId": "00000000-0000-4000-9000-000000000001"
@@ -69,7 +69,7 @@ X-API-KEY: YOUR_TOKEN
     "lastname": "Петров",
     "secondname": "Андреевич",
     "country": "ru",
-    "datebirth": "1985-05-10",
+    "dob": "1985-05-10",
     "method": "pledge_person",
     "newdb_qid": "EOgIIM29hqGwMygC"
   },
