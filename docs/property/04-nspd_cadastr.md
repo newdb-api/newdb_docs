@@ -52,7 +52,6 @@ X-API-KEY: <your_token>
 ```json
 {
   "requestId": "optional-string",
-  "taskId": "optional-string",
   "params": {
     "method": "nspd_cadastr",
     "cad_num": "77:01:0000000:0002",
@@ -280,5 +279,4 @@ X-API-KEY: YOUR_TOKEN
 ```
 
 </details>
-
 
