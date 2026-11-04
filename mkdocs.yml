@@ -19,12 +19,14 @@ theme:
 nav:
   - Главная: index.md
   - Пример вызова API: api-example.md
+  - Swagger UI и OpenAPI 3.1: swagger.md
+  - MCP-сервер для AI-агентов: mcp.md
+  - Официальные SDK: sdk.md
+  - Тестовый контур (Sandbox): test-api.md
+  - Отчеты по комплексным проверкам: reports.md
   - История запросов (Журнал): requests.md
   - Совместимость с ЗАПРАВИЛЬНЫЙБИЗНЕС (ZB): compatibility-zachestnyibiznes.md
   - Совместимость с Контур.Покус (Pokus): compatibility-kontur.md
-  - Официальные SDK: sdk.md
-  - Отчеты по комплексным проверкам: reports.md
-  - Тестовый контур (Sandbox): test-api.md
   - AI-промпты для LLM: ai_prompts.md
   - Физические лица:
       - Обзор: fiz/index.md

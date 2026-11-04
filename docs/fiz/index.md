@@ -36,10 +36,14 @@ meta:
 - [fns_mass_leaders](17-fns_mass_leaders.md) — проверка в реестре массовых руководителей ФНС
 - [intellectual_property](18-intellectual_property.md) — поиск патентов и интеллектуальной собственности (Роспатент / ФИПС)
 - [disqual](19-disqual.md) — онлайн-поиск в реестре дисквалифицированных лиц ФНС
+- [region_inn](20-region_inn.md) — определение региона и субъекта РФ выдачи ИНН
 - [court_arbitration](21-court_arbitration.md) — арбитраж по компаниям физлица (ЕГРЮЛ-связи + КАД, скоринг субсидиарного риска)
 - [arbitr_debt_sum](22-arbitr_debt_sum.md) — сумма задолженностей физлица по арбитражным делам КАД
 - [corporate_restrictions_person / egrul_untrusted](23-egrul_untrusted.md) — корпоративные запреты, 3-летний запрет (ст. 23 129-ФЗ) и недостоверность сведений ЕГРЮЛ
+- [fssp_company](24-fssp_company.md) — исполнительные производства ФССП по связанным компаниям физлица
 - [driver_license](25-driver_license.md) — проверка водительского удостоверения (Госуслуги / ГИБДД): статус, категории, срок действия, лишение прав
+- [fsin_wanted](26-fsin.md) — поиск физического лица в открытой базе розыска ФСИН России
+- [opensanctions](27-opensanctions.md) — санкционный и PEP-скрининг физлиц и организаций (OpenSanctions)
 - [contracts_person](28-contracts_person.md) — контракты физлица и ИП в госзакупках (44-ФЗ / 223-ФЗ)
 - [fssp_case](29-fssp_case.md) — поиск исполнительного производства ФССП по номеру ИП
 - [msp_person / msp_fio](30-msp_person.md) — проверка физлица в реестре получателей поддержки МСП (ФНС)

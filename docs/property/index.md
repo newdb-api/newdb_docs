@@ -24,3 +24,4 @@ meta:
 - [nspd_cadastr](04-nspd_cadastr.md) — получение геоданных и характеристик объекта по кадастровому номеру
 - [realty_price](05-realty_price.md) — оценка стоимости недвижимости для покупки или аренды
 - [intellectual_property](06-intellectual_property.md) — поиск патентов и объектов интеллектуальной собственности (Роспатент)
+- [leasing_fedresurs](08-leasing_fedresurs.md) — договоры финансовой аренды (лизинга) на Федресурсе по ИНН, VIN или тексту

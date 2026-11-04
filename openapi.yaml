@@ -124,6 +124,16 @@ paths:
               - $ref: '#/components/schemas/fssp_companyRequest'
               - $ref: '#/components/schemas/driver_licenseRequest'
               - $ref: '#/components/schemas/proverki_knmRequest'
+              - $ref: '#/components/schemas/rnpRequest'
+              - $ref: '#/components/schemas/mspRequest'
+              - $ref: '#/components/schemas/msp_personRequest'
+              - $ref: '#/components/schemas/contractsRequest'
+              - $ref: '#/components/schemas/contracts_personRequest'
+              - $ref: '#/components/schemas/taxesRequest'
+              - $ref: '#/components/schemas/leasing_fedresursRequest'
+              - $ref: '#/components/schemas/ods_case_searchRequest'
+              - $ref: '#/components/schemas/pravo_event_monitorRequest'
+              - $ref: '#/components/schemas/region_innRequest'
             examples:
               fssp_person:
                 summary: fssp_person — Проверка ФЛ по базе ФССП
@@ -6962,11 +6972,15 @@ components:
           type: object
           properties:
             query: {type: string, description: ФИО или ИНН физического лица, example: Иванов Иван Иванович}
-            dob: {type: string, description: Дата рождения для уточнения совпадения, example: '1980-01-01'}
+            fio: {type: string, description: Алиас параметра query (ФИО одной строкой), example: Иванов Иван Иванович}
+            lastname: {type: string, description: Фамилия (вместо query/fio), example: Иванов}
+            firstname: {type: string, description: Имя (вместо query/fio), example: Иван}
+            secondname: {type: string, description: Отчество, example: Иванович}
+            dob: {type: string, description: Дата рождения (обязательна для фильтрации однофамильцев), example: '1980-01-01'}
             max_pages: {type: integer, minimum: 1, example: 5}
             country: {type: string, example: ru}
             method: {type: string, enum: [disqualified_person]}
-          required: [query, country, method]
+          required: [query, dob, country, method]
           additionalProperties: true
         requestId: {type: string, format: uuid}
       required: [params]
@@ -6979,13 +6993,16 @@ components:
           type: object
           properties:
             fio: {type: string, example: Иванов Иван Иванович}
-            dob: {type: string, example: '1980-01-01'}
+            lastname: {type: string, description: Фамилия (вместо fio), example: Иванов}
+            firstname: {type: string, description: Имя (вместо fio), example: Иван}
+            secondname: {type: string, description: Отчество, example: Иванович}
+            dob: {type: string, description: Дата рождения (обязательна для фильтрации однофамильцев), example: '1980-01-01'}
             territory: {type: string, description: Код или название территориального органа ФСИН}
             get_details: {type: boolean, default: true}
             max_pages: {type: integer, minimum: 1, maximum: 100, default: 5}
             country: {type: string, example: ru}
             method: {type: string, enum: [fsin_wanted]}
-          required: [fio, country, method]
+          required: [fio, dob, country, method]
           additionalProperties: true
         requestId: {type: string, format: uuid}
       required: [params]
@@ -6997,14 +7014,18 @@ components:
         params:
           type: object
           properties:
-            innfiz: {type: string, pattern: '^\\d{12}$', example: '500100732259'}
-            inn: {type: string, description: ИНН физлица или организации}
-            fio: {type: string, example: Иванов Иван Иванович}
-            ogrn: {type: string}
+            fio: {type: string, description: ФИО одной строкой (или раздельные поля lastname + firstname), example: Иванов Иван Иванович}
+            lastname: {type: string, example: Иванов}
+            firstname: {type: string, example: Иван}
+            secondname: {type: string, example: Иванович}
+            innfiz: {type: string, pattern: '^\\d{12}$', description: 12-значный ИНН физлица для точного сопоставления записей, example: '500100732259'}
+            inn: {type: string, description: ИНН физлица (алиас innfiz) или организации (для legacy-вызова egrul_untrusted)}
+            ogrn: {type: string, description: ОГРН организации (для legacy-вызова egrul_untrusted)}
             country: {type: string, example: ru}
             method: {type: string, enum: [corporate_restrictions_person, egrul_untrusted]}
+          required: [fio, country, method]
           additionalProperties: true
-          description: Требуется хотя бы один идентификатор — innfiz, inn, fio или ogrn.
+          description: Для corporate_restrictions_person требуется ФИО (fio или lastname + firstname), опционально innfiz. Для проверки компании по ИНН используется egrul_untrusted.
         requestId: {type: string, format: uuid}
       required: [params]
       additionalProperties: false
@@ -7150,7 +7171,7 @@ components:
       additionalProperties: false
       example:
         params:
-          inn: '7712345678'
+          innfiz: '500100732259'
           country: ru
           method: nalog_debt
         requestId: 00000000-0000-4000-8000-000000000001
@@ -7389,7 +7410,6 @@ components:
           dob: '1990-01-01'
           email: client@example.com
         requestId: 00000000-0000-4000-8000-000000000101
-    foreign_vngRequest:
     inoagentRequest:
       type: object
       description: Метод NEWDB inoagent ищет физическое лицо в реестре иностранных агентов Минюста России по ФИО.
@@ -7446,6 +7466,7 @@ components:
           firstname: Иван
           secondname: Иванович
         requestId: 00000000-0000-4000-8000-000000000201
+    foreign_vngRequest:
       type: object
       description: Метод NEWDB foreign_vng для проверки вида на жительство (ВНЖ) иностранного гражданина по документам и ФИО.
       properties:
@@ -9168,7 +9189,11 @@ components:
           properties:
             inn:
               type: string
-              description: 12-значный ИНН физического лица.
+              description: 12-значный ИНН физического лица (также принимается innfiz).
+              example: '500100732259'
+            innfiz:
+              type: string
+              description: 12-значный ИНН физического лица (алиас inn).
               example: '500100732259'
             country:
               type: string
@@ -9252,14 +9277,6 @@ components:
               description: Смещение для пагинации.
               default: 0
               example: 0
-            transport:
-              type: string
-              enum:
-              - auto
-              - http
-              - cdp
-              default: auto
-              example: auto
             country:
               type: string
               example: ru
@@ -9459,6 +9476,7 @@ components:
               description: ИИ-интерпретация результата. false — только данные ФССП без блока result.ai_interpretation.
               example: false
           required:
+          - innfiz
           - country
           - method
           additionalProperties: true
@@ -9549,3 +9567,565 @@ components:
           secondname: Иванович
           birthdate: '1990-01-01'
         requestId: 00000000-0000-4000-8000-000000000001
+    rnpRequest:
+      type: object
+      description: Метод NEWDB rnp выполняет поиск в Реестре недобросовестных поставщиков ЕИС Закупки (zakupki.gov.ru) по ИНН или наименованию поставщика (44-ФЗ, 223-ФЗ, ПП РФ 615).
+      properties:
+        params:
+          type: object
+          properties:
+            inn:
+              type: string
+              description: ИНН юридического лица (10 цифр) или ИП/физлица (12 цифр).
+              example: '7707083893'
+            query:
+              type: string
+              description: Поисковый запрос / наименование поставщика / ФИО.
+              example: ООО ПРИМЕР
+            max_pages:
+              type: integer
+              minimum: 1
+              maximum: 100
+              default: 20
+              description: Максимальное число страниц пагинации.
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - rnp
+              example: rnp
+          required:
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000401
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          inn: '7707083893'
+          country: ru
+          method: rnp
+        requestId: 00000000-0000-4000-8000-000000000401
+    mspRequest:
+      type: object
+      description: Метод NEWDB msp (fns_msp) выполняет поиск в Едином реестре субъектов МСП — получателей государственной поддержки ФНС России по ИНН, ОГРН, ФИО или наименованию.
+      properties:
+        params:
+          type: object
+          properties:
+            inn:
+              type: string
+              description: ИНН организации (10 цифр) или ИП/самозанятого (12 цифр).
+              example: '7707083893'
+            ogrn:
+              type: string
+              description: ОГРН (13 цифр) или ОГРНИП (15 цифр).
+            fio:
+              type: string
+              description: ФИО индивидуального предпринимателя или получателя поддержки.
+            name:
+              type: string
+              description: Полное или краткое наименование юридического лица.
+            lastname:
+              type: string
+            firstname:
+              type: string
+            secondname:
+              type: string
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - msp
+              - fns_msp
+              example: msp
+          required:
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000402
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          inn: '7707083893'
+          country: ru
+          method: msp
+        requestId: 00000000-0000-4000-8000-000000000402
+    msp_personRequest:
+      type: object
+      description: Метод NEWDB msp_person (msp_fio) проверяет физическое лицо, ИП или самозанятого в Едином реестре субъектов МСП — получателей поддержки ФНС России по ФИО и опциональному ИНН.
+      properties:
+        params:
+          type: object
+          properties:
+            lastname:
+              type: string
+              description: Фамилия проверяемого лица.
+              example: Иванов
+            firstname:
+              type: string
+              description: Имя проверяемого лица.
+              example: Иван
+            secondname:
+              type: string
+              description: Отчество.
+              example: Иванович
+            fio:
+              type: string
+              description: Полное ФИО одной строкой (альтернатива раздельным полям lastname + firstname; также поддерживаются алиасы query и name).
+              example: Иванов Иван Иванович
+            query:
+              type: string
+              description: Алиас параметра fio (ФИО одной строкой).
+            name:
+              type: string
+              description: Алиас параметра fio (ФИО одной строкой).
+            innfiz:
+              type: string
+              description: ИНН физического лица (12 цифр, опционально уточняет поиск).
+              example: '500100732259'
+            inn:
+              type: string
+              description: Алиас параметра innfiz.
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - msp_person
+              - msp_fio
+              example: msp_person
+          required:
+          - country
+          - method
+          additionalProperties: true
+          description: Требуется передать ФИО одной строкой (fio / query / name) либо раздельные поля lastname и firstname.
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000403
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          lastname: Иванов
+          firstname: Иван
+          secondname: Иванович
+          country: ru
+          method: msp_person
+        requestId: 00000000-0000-4000-8000-000000000403
+    contractsRequest:
+      type: object
+      description: Метод NEWDB contracts находит государственные и муниципальные контракты юридического лица по 44-ФЗ и 223-ФЗ на портале ЕИС Закупки (zakupki.gov.ru).
+      properties:
+        params:
+          type: object
+          properties:
+            inn:
+              type: string
+              description: ИНН организации (10 цифр).
+              example: '7712345678'
+            reestrNumber:
+              type: string
+              description: Реестровый номер контракта в ЕИС.
+              example: '2770123456725000041'
+            url:
+              type: string
+              description: Прямая ссылка на карточку контракта в ЕИС.
+            download_documents:
+              type: boolean
+              default: false
+              description: Флаг загрузки приложенных документов.
+            max_pages:
+              type: integer
+              default: 1
+              description: Максимальное число страниц поисковой выдачи.
+            records_per_page:
+              type: string
+              enum:
+              - _10
+              - _20
+              - _50
+              default: _10
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - contracts
+              example: contracts
+          required:
+          - inn
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000404
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          inn: '7712345678'
+          max_pages: 1
+          country: ru
+          method: contracts
+        requestId: 00000000-0000-4000-8000-000000000404
+    contracts_personRequest:
+      type: object
+      description: Метод NEWDB contracts_person находит государственные и муниципальные контракты физического лица или ИП по 44-ФЗ и 223-ФЗ на портале ЕИС Закупки (zakupki.gov.ru) по 12-значному ИНН.
+      properties:
+        params:
+          type: object
+          properties:
+            innfiz:
+              type: string
+              pattern: ^[0-9]{12}$
+              description: ИНН физического лица или ИП (12 цифр).
+              example: '771234567890'
+            inn:
+              type: string
+              pattern: ^[0-9]{12}$
+              description: Алиас параметра innfiz (12 цифр).
+            max_pages:
+              type: integer
+              default: 1
+              description: Максимальное число страниц поисковой выдачи.
+            download_documents:
+              type: boolean
+              default: false
+              description: Флаг скачивания прикрепленных документов к контракту.
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - contracts_person
+              example: contracts_person
+          required:
+          - innfiz
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000405
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          innfiz: '771234567890'
+          max_pages: 1
+          country: ru
+          method: contracts_person
+        requestId: 00000000-0000-4000-8000-000000000405
+    taxesRequest:
+      type: object
+      description: Метод NEWDB taxes возвращает официальные открытые данные ФНС (7707329152-paytax) о суммах уплаченных организацией налогов, сборов и страховых взносов по годам.
+      properties:
+        params:
+          type: object
+          properties:
+            inn:
+              type: string
+              pattern: ^[0-9]{10}$
+              description: ИНН российского юридического лица (10 цифр).
+              example: '7840032410'
+            format:
+              type: string
+              description: Формат ответа (например, kontur или pokus).
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - taxes
+              example: taxes
+          required:
+          - inn
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000406
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          inn: '7840032410'
+          country: ru
+          method: taxes
+        requestId: 00000000-0000-4000-8000-000000000406
+    leasing_fedresursRequest:
+      type: object
+      description: Метод NEWDB leasing_fedresurs осуществляет поиск и извлечение сведений о договорах финансовой аренды (лизинга), их изменении и прекращении на портале Федресурс по ИНН, VIN или ключевым словам.
+      properties:
+        params:
+          type: object
+          properties:
+            inn:
+              type: string
+              description: ИНН юридического лица (10 цифр).
+              example: '7707083893'
+            innfiz:
+              type: string
+              description: ИНН физического лица или ИП (12 цифр).
+              example: '500100732259'
+            vin:
+              type: string
+              description: VIN транспортного средства (17 символов).
+              example: XTA217030A0000001
+            propertyid:
+              type: string
+              description: Номер или идентификатор имущества/сообщения.
+            search:
+              type: string
+              description: Текстовый поисковый запрос (номер договора, наименование стороны).
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - leasing_fedresurs
+              - leasing_person
+              - leasing_vin
+              - leasing_propertyid
+              example: leasing_fedresurs
+          required:
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000407
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          inn: '7707083893'
+          country: ru
+          method: leasing_fedresurs
+        requestId: 00000000-0000-4000-8000-000000000407
+    ods_case_searchRequest:
+      type: object
+      description: Метод NEWDB ods_case_search ищет судебные дела в базе ODS по номеру дела, участникам, судье, категории, тексту дела и судебным актам.
+      properties:
+        params:
+          type: object
+          properties:
+            q:
+              type: string
+              description: Поисковый запрос (номер дела, ФИО участника, судья, текст).
+              example: Иванов
+            page:
+              type: integer
+              default: 1
+              description: Номер страницы (также поддерживаются page_number и pageNumber).
+              example: 1
+            page_size:
+              type: integer
+              default: 20
+              maximum: 1000
+              description: Количество дел на странице (также поддерживаются pageSize и limit).
+              example: 20
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - ods_case_search
+              example: ods_case_search
+          required:
+          - q
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          example: case-search-page-1
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          method: ods_case_search
+          q: Иванов
+          page: 1
+          page_size: 20
+        requestId: case-search-page-1
+    pravo_event_monitorRequest:
+      type: object
+      description: Метод NEWDB pravo_event_monitor предназначен для онлайн-мониторинга судебных дел в судах общей юрисдикции РФ (ГАС Правосудие и Мосгорсуд) с формированием снимка состояния (snapshot) и расчетом дельты изменений (delta).
+      properties:
+        params:
+          type: object
+          properties:
+            case_id:
+              type: integer
+              description: Внутренний идентификатор дела в NewDB (ods.cases.case_id). Алиасы ods_id, id.
+              example: 123456
+            case_number:
+              type: string
+              description: Номер дела в суде или УИД дела.
+              example: 02-17913/2025
+            unique_case_id:
+              type: string
+              description: Федеральный уникальный идентификатор дела (УИД).
+              example: 77RS0000-01-2025-000000-00
+            case_url:
+              type: string
+              format: uri
+              description: Прямая официальная ссылка на карточку дела на домене *.sudrf.ru или *.mos-gorsud.ru.
+            court_url:
+              type: string
+              format: uri
+              description: Официальный URL сайта суда (используется вместе с case_number).
+            previous_snapshot:
+              type: object
+              additionalProperties: true
+              description: Предыдущий снимок состояния дела (если не передан, берется из БД NewDB).
+            telegram_id:
+              type: string
+              description: Telegram ID пользователя или чата для мгновенного уведомления.
+            email:
+              type: string
+              format: email
+              description: Email-адрес для отправки отчета об изменениях.
+            webhook_url:
+              type: string
+              format: uri
+              description: URL для отправки HTTP POST вебхука с дельтой изменений.
+            notify_on_unchanged:
+              type: boolean
+              default: false
+              description: Отправлять уведомление даже если изменений нет.
+            sync_ods:
+              type: boolean
+              default: true
+              description: Точечное обновление базы ODS.
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - pravo_event_monitor
+              example: pravo_event_monitor
+          required:
+          - country
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000408
+        webhook:
+          type: string
+          format: uri
+          example: https://example.com/newdb-webhook
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          method: pravo_event_monitor
+          unique_case_id: 77RS0000-01-2025-000000-00
+          country: ru
+        requestId: 00000000-0000-4000-8000-000000000408
+    region_innRequest:
+      type: object
+      description: Синхронный метод NEWDB region_inn для мгновенного вычисления региона и субъекта РФ выдачи ИНН физического лица (12 цифр) или организации (10 цифр).
+      properties:
+        params:
+          type: object
+          properties:
+            inn:
+              type: string
+              pattern: ^(?:\d{10}|\d{12})$
+              description: ИНН физического лица (12 цифр) или организации (10 цифр).
+              example: '771234567890'
+            country:
+              type: string
+              example: ru
+            method:
+              type: string
+              enum:
+              - region_inn
+              example: region_inn
+          required:
+          - inn
+          - method
+          additionalProperties: true
+        requestId:
+          type: string
+          format: uuid
+          example: 00000000-0000-4000-8000-000000000020
+      required:
+      - params
+      additionalProperties: false
+      example:
+        params:
+          method: region_inn
+          inn: '771234567890'
+        requestId: 00000000-0000-4000-8000-000000000020
