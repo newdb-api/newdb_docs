@@ -15,7 +15,9 @@ meta:
 
 POST `https://api.newdb.net/v2`
 
-Метод выполняет проверку налоговой задолженности физического лица по ИНН. В ответе возвращаются сведения по найденной задолженности, а также технические данные выполнения запроса.
+Метод выполняет проверку налоговой задолженности физического лица по ИНН. Если задолженность найдена, в ответе возвращаются её сумма и дата актуальности; если задолженности нет — пустой список `data`.
+
+Для запроса нужно передавать `innfiz` из 12 цифр.
 
 **Рекомендуем также:** проверка исполнительных производств — [fssp_person](01-fssp_person.md), проверка банкротства — [fedresurs_bankrot](05-fedresurs_bankrot.md).
 
@@ -48,7 +50,7 @@ X-API-KEY: <your_token>
 ```json
 {
   "params": {
-    "inn": "string (ИНН физического лица)",
+    "innfiz": "string (ИНН физлица, 12 цифр)",
     "country": "ru",
     "method": "nalog_debt"
   },
@@ -59,9 +61,14 @@ X-API-KEY: <your_token>
 
 ## Параметры
 
-- `inn` — ИНН физического лица.
+- `innfiz` — ИНН физического лица, 12 цифр. Обязательный параметр.
 - `country` — код страны. Для РФ используйте `ru`.
 - `method` — имя метода, всегда `nalog_debt`.
+- `webhook` — необязательный HTTPS URL для получения результата POST-запросом.
+- `requestId` — необязательный идентификатор запроса (UUID). По нему отслеживается состояние запроса.
+
+!!! note "Параметр `inn`"
+    Для совместимости метод также принимает ИНН в параметре `inn`, результат будет тем же. Рекомендуемый параметр — `innfiz`.
 
 ## Пример запроса
 ```http
@@ -72,56 +79,46 @@ X-API-KEY: YOUR_TOKEN
 
 {
   "params": {
-    "inn": "773456789012",
+    "innfiz": "500100732259",
     "country": "ru",
     "method": "nalog_debt"
   },
-  "requestId": "00000000-0000-4000-9000-000000000001"
+  "requestId": "00000000-0000-4000-8000-000000000003"
 }
 ```
 
-## Пример ответа
+## Как интерпретировать результат
+
+| `result.status` | `result.data` | `result.meta` | Значение |
+|---|---|---|---|
+| `200` | `[]` | нет | Задолженность **не обнаружена**: источник ответил «Задолженностей сейчас нет». |
+| `200` | `[{"debt": {...}}]` | нет | Задолженность **найдена**, сумма в `debt.amount`. |
+| `200` | `[]` | `reason: "account_not_found"` | Налоговый счёт по ИНН **не найден** у источника. Вывод о наличии или отсутствии задолженности сделать нельзя — проверьте ИНН. |
+| `500` | `[]` | нет, есть `error` | Данные **не получены** (ошибка или недоступность источника). Повторите запрос. |
+
+!!! warning "Нулевая задолженность"
+    При отсутствии задолженности объект `debt` не возвращается — признаком является пустой `data` при `status: 200` и отсутствии `meta`.
+
+## Пример ответа: задолженность не обнаружена
 ```json
 {
   "params": {
-    "inn": "773456789012",
+    "innfiz": "500100732259",
     "country": "ru",
     "method": "nalog_debt"
   },
-  "requestId": "00000000-0000-4000-9000-000000000001",
+  "requestId": "00000000-0000-4000-8000-000000000003",
   "datecreated": "2026-03-15 23:15:44",
   "state": "complete",
   "tasks": 1,
   "is_repeat": false,
   "results": {
     "nalog_debt": {
-      "taskId": "nalog-debt-local-task",
+      "taskId": "00000000-0000-4000-8000-000000000030",
       "dateupdated": "2026-03-15 23:15:59",
       "result": {
         "status": 200,
-        "data": [
-          {
-            "debt": {
-              "total": "0.00",
-              "items": []
-            },
-            "form": {
-              "inn": "773456789012",
-            },
-            "http": {
-              "status": 200
-            },
-            "network": {
-              "final_url": "https://avtonalogi.ru/"
-            },
-            "page": {
-              "title": "Проверка задолженности"
-            },
-            "request": {
-              "method": "nalog_debt"
-            }
-          }
-        ]
+        "data": []
       }
     }
   },
@@ -129,15 +126,83 @@ X-API-KEY: YOUR_TOKEN
 }
 ```
 
+## Пример ответа: задолженность найдена
+```json
+{
+  "results": {
+    "nalog_debt": {
+      "taskId": "00000000-0000-4000-8000-000000000030",
+      "dateupdated": "2026-03-15 23:15:59",
+      "result": {
+        "status": 200,
+        "data": [
+          {
+            "debt": {
+              "updated_text": "Обновлено 15.03.2026",
+              "actual_date": "15.03.2026",
+              "inn_on_page": "500100732259",
+              "amount": {
+                "text": "12 345,67 ₽",
+                "value": 12345.67,
+                "currency": "RUB"
+              },
+              "status_text": null
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+```
+
+## Пример ответа: налоговый счёт не найден
+```json
+{
+  "results": {
+    "nalog_debt": {
+      "result": {
+        "status": 200,
+        "data": [],
+        "meta": {
+          "reason": "account_not_found",
+          "status_text": "Мы не смогли найти ваш налоговый счет. Пожалуйста, проверьте корректность введенного ИНН.",
+          "inn_on_page": "500100732259"
+        }
+      }
+    }
+  }
+}
+```
+
+## Пример ответа: ошибка источника
+```json
+{
+  "results": {
+    "nalog_debt": {
+      "result": {
+        "status": 500,
+        "error": "system source error",
+        "data": []
+      }
+    }
+  }
+}
+```
+
 ## Что возвращает метод
 
-- `results.nalog_debt.result.status` — HTTP-статус выполнения проверки.
-- `results.nalog_debt.result.data[].debt` — сведения о найденной задолженности.
-- `results.nalog_debt.result.data[].form` — данные, переданные в форму проверки.
-- `results.nalog_debt.result.data[].http` — технические сведения HTTP-запроса.
-- `results.nalog_debt.result.data[].network` — сетевые метаданные выполнения.
-- `results.nalog_debt.result.data[].page` — сведения о странице/источнике.
-- `results.nalog_debt.result.data[].request` — параметры исполненного запроса.
+- `results.nalog_debt.result.status` — статус выполнения проверки: `200` — источник ответил, `500` — данные не получены.
+- `results.nalog_debt.result.data` — список; пустой, если задолженность не найдена.
+- `results.nalog_debt.result.data[].debt.amount.value` — сумма задолженности числом.
+- `results.nalog_debt.result.data[].debt.amount.text` — сумма задолженности в формате источника.
+- `results.nalog_debt.result.data[].debt.amount.currency` — валюта (`RUB`).
+- `results.nalog_debt.result.data[].debt.actual_date` — дата, на которую актуальны сведения.
+- `results.nalog_debt.result.data[].debt.updated_text` — дата обновления сведений у источника.
+- `results.nalog_debt.result.data[].debt.inn_on_page` — ИНН, по которому источник выдал результат.
+- `results.nalog_debt.result.data[].debt.status_text` — предупреждение источника (например, о превышении порога задолженности), если есть.
+- `results.nalog_debt.result.meta.reason` — причина пустого результата: `account_not_found` — налоговый счёт по ИНН не найден.
+- `results.nalog_debt.result.error` — текст ошибки при `status: 500`.
 
 ## AI Summary
 
@@ -150,11 +215,16 @@ X-API-KEY: YOUR_TOKEN
   "intent": "Проверка налоговой задолженности физического лица по ИНН",
   "endpoint": "POST https://api.newdb.net/v2",
   "required_headers": ["X-API-KEY"],
-  "required_fields": ["inn", "country", "method", "webhook", "requestId"],
-  "returns": ["state", "results.nalog_debt.result.status", "results.nalog_debt.result.data"]
+  "required_fields": ["innfiz", "country", "method"],
+  "optional_fields": ["webhook", "requestId"],
+  "returns": ["state", "results.nalog_debt.result.status", "results.nalog_debt.result.data", "results.nalog_debt.result.meta"],
+  "interpretation": {
+    "status=200, data=[], no meta": "no tax debt found",
+    "status=200, data[].debt": "tax debt found, amount in debt.amount",
+    "status=200, data=[], meta.reason=account_not_found": "tax account not found, debt status unknown",
+    "status=500": "source error, retry the request"
+  }
 }
 ```
 
 </details>
-
-
