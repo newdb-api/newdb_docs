@@ -9875,7 +9875,7 @@ components:
               example: '7840032410'
             format:
               type: string
-              description: Формат ответа (например, kontur или pokus).
+              description: Формат ответа (например, pokus или zb).
             country:
               type: string
               example: ru

@@ -89,7 +89,7 @@ X-API-KEY: <your_token>
 ```bash
 curl -X POST "https://api.newdb.net/v2" \
      -H "Content-Type: application/json" \
-     -H "X-API-KEY: 00000000-0000-4000-9000-000000000001" \
+     -H "X-API-KEY: YOUR_API_TOKEN" \
      -d '{
        "method": "leasing_fedresurs",
        "params": {
@@ -104,7 +104,7 @@ curl -X POST "https://api.newdb.net/v2" \
 
 ```json
 {
-  "requestId": "00000000-0000-4000-9000-000000000002",
+  "requestId": "00000000-0000-4000-9000-000000000001",
   "state": "complete",
   "results": {
     "leasing_fedresurs": {
@@ -114,7 +114,7 @@ curl -X POST "https://api.newdb.net/v2" \
         "records_count": 2,
         "data": [
           {
-            "guid": "00000000-0000-4000-9000-000000000003",
+            "guid": "00000000-0000-4000-9000-000000000002",
             "message_number": "23337588",
             "publish_date": "2024-11-02",
             "type": "Заключение договора финансовой аренды (лизинга)",

@@ -92,7 +92,7 @@ X-API-KEY: <your_token>
 ```bash
 curl -X POST "https://api.newdb.net/v2" \
      -H "Content-Type: application/json" \
-     -H "X-API-KEY: d31bed04-70b6-4686-98e6-ee8b26c43738" \
+     -H "X-API-KEY: YOUR_API_TOKEN" \
      -d '{
        "method": "msp",
        "params": {

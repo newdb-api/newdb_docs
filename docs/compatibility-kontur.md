@@ -1,33 +1,33 @@
 ---
-title: "Режим совместимости с форматом Контур.Покус (Pokus / Focus)"
-description: "Получение данных проверок NewDB в структуре и контрактах Контур.Покус (Focus API v3) через параметр format=kontur или format=pokus."
+title: "Режим совместимости с форматом API v3 (format=pokus)"
+description: "Получение данных проверок NewDB в структуре и контрактах API v3 через параметр format=pokus."
 canonical_url: https://newdb.net/docs/compatibility-kontur/
 ---
 
-# Режим совместимости с форматом «Контур.Покус» (Pokus / Focus)
+# Режим совместимости с форматом API v3 (`format=pokus`)
 
-Для клиентов, чьи учетные системы (1С:Предприятие, SAP, корпоративные CRM, модули скоринга контрагентов) или собственные микросервисы интегрированы со схемой API **«Контур.Покус»** (`https://focus-api.kontur.ru/api3/`), NewDB предоставляет встроенный шлюз конвертации данных на лету.
+Для клиентов, чьи учетные системы (1С:Предприятие, SAP, корпоративные CRM, модули скоринга контрагентов) или собственные микросервисы интегрированы со схемой контрактов **API v3** (`/api3/*`), NewDB предоставляет встроенный шлюз конвертации данных на лету.
 
 Вы можете переключить источник данных на NewDB без необходимости переписывать парсеры ответов в ваших внутренних системах.
 
 ---
 
-## Как включить формат «Контур.Покус»
+## Как включить формат API v3 (`format=pokus`)
 
-Вы можете включить формат ответа «Контур.Покус» любым удобным способом:
+Вы можете включить данный формат ответа любым удобным способом:
 
 1. **Параметр в строке запроса (Query parameter):**
-   * `format=kontur` (также поддерживаются алиасы: `format=pokus`, `format=focus`, `format=kf`, `format=kp`, `format=покус`, `format=контур.покус`, `_format=kontur`)
+   * `format=pokus` (также поддерживаются алиасы: `format=focus`, `format=kf`, `format=kp`, `_format=pokus`)
 2. **Поле в JSON-теле запроса (POST):**
-   * `"format": "kontur"` (или `"format": "pokus"`)
+   * `"format": "pokus"`
 3. **HTTP-заголовок запроса:**
-   * `X-Response-Format: kontur` (или `X-Response-Format: pokus`)
+   * `X-Response-Format: pokus`
 
 ---
 
 ## Особенности структуры ответов
 
-В соответствии с контрактом Контур.Покус API v3:
+В соответствии с контрактом API v3:
 * Ответы на методы поиска организаций и реестров возвращаются в виде **массива объектов** (например, `[ { "inn": "...", "ogrn": "...", "UL": { ... } } ]`).
 * Поля именуются в нотации `camelCase` / `PascalCase` (`legalName`, `legalAddress`, `heads`, `officialNum` и т.д.).
 * В ответе возвращаются ссылки на карточки контрагента (`focusHref`).
@@ -36,7 +36,7 @@ canonical_url: https://newdb.net/docs/compatibility-kontur/
 
 ## Поддерживаемые методы и соответствие контрактам
 
-| Метод NewDB | Эквивалентный метод Контур.Покус | Возвращаемая структура | Описание |
+| Метод NewDB | Эквивалентный метод API v3 | Возвращаемая структура | Описание |
 | :--- | :--- | :--- | :--- |
 | `egrul` | `/api3/req` (ЮЛ) | `[ { "inn": "...", "ogrn": "...", "UL": { "legalName": {...}, "legalAddress": {...}, "heads": [...], "status": {...} } } ]` | Выписка и карточка юридического лица по ЕГРЮЛ |
 | `egrul_ip` | `/api3/req` (ИП) | `[ { "inn": "...", "ogrnip": "...", "IP": { "fio": "...", "status": {...} } } ]` | Выписка и карточка индивидуального предпринимателя по ЕГРИП |
@@ -63,13 +63,13 @@ canonical_url: https://newdb.net/docs/compatibility-kontur/
 
 ## Примеры вызовов по каждому методу
 
-Все примеры протестированы и доступны как на боевом контуре (`https://api.newdb.net/v2/run?...&token=YOUR_API_TOKEN&format=kontur`), так и в тестовом контуре Sandbox (`https://api.newdb.net/test/v2/run?...&format=kontur` без списания баланса).
+Все примеры протестированы и доступны как на боевом контуре (`https://api.newdb.net/v2/run?...&token=YOUR_API_TOKEN&format=pokus`), так и в тестовом контуре Sandbox (`https://api.newdb.net/test/v2/run?...&format=pokus` без списания баланса).
 
 ### 1. ЕГРЮЛ — Карточка юридического лица (`/api3/req`)
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=egrul&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=egrul&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -78,7 +78,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=egrul&inn=7707083893&token=YOUR
   {
     "inn": "7707083893",
     "ogrn": "1027700132195",
-    "focusHref": "https://focus.kontur.ru/entity?query=7707083893",
+    "focusHref": "https://newdb.net/entity?query=7707083893",
     "UL": {
       "kpp": "773601001",
       "legalName": {
@@ -118,7 +118,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=egrul&inn=7707083893&token=YOUR
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=egrul_ip&inn=771234567890&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=egrul_ip&inn=771234567890&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -127,7 +127,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=egrul_ip&inn=771234567890&token
   {
     "inn": "771234567890",
     "ogrnip": "320774600123456",
-    "focusHref": "https://focus.kontur.ru/entity?query=771234567890",
+    "focusHref": "https://newdb.net/entity?query=771234567890",
     "IP": {
       "fio": "ИВАНОВ ИВАН ИВАНОВИЧ",
       "status": {
@@ -146,7 +146,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=egrul_ip&inn=771234567890&token
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=self_employed&inn=771234567890&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=self_employed&inn=771234567890&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -170,7 +170,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=self_employed&inn=771234567890&
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=fssp_legal&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=fssp_legal&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -179,7 +179,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fssp_legal&inn=7707083893&token
   {
     "inn": "7707083893",
     "ogrn": "1027700132195",
-    "focusHref": "https://focus.kontur.ru/fssp?query=7707083893",
+    "focusHref": "https://newdb.net/fssp?query=7707083893",
     "fssp": [
       {
         "officialNum": "12345/21/77001-ИП",
@@ -205,7 +205,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fssp_legal&inn=7707083893&token
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=fns_block&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=fns_block&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -214,7 +214,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fns_block&inn=7707083893&token=
   {
     "inn": "7707083893",
     "ogrn": "1027700132195",
-    "focusHref": "https://focus.kontur.ru/fnsBlockedBankAccounts?query=7707083893",
+    "focusHref": "https://newdb.net/fnsBlockedBankAccounts?query=7707083893",
     "blockedAccountsInfo": [
       {
         "updateDate": "2026-09-01",
@@ -232,7 +232,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fns_block&inn=7707083893&token=
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=bankrot_legal&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=bankrot_legal&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -241,7 +241,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=bankrot_legal&inn=7707083893&to
   {
     "inn": "7707083893",
     "ogrn": "1027700132195",
-    "focusHref": "https://focus.kontur.ru/bankruptcy?query=7707083893",
+    "focusHref": "https://newdb.net/bankruptcy?query=7707083893",
     "stage": "NO_BANKRUPTCY",
     "caseNumber": "",
     "acceptanceDate": null,
@@ -257,7 +257,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=bankrot_legal&inn=7707083893&to
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=intellectual_property&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=intellectual_property&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -266,7 +266,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=intellectual_property&inn=77070
   {
     "inn": "7707083893",
     "ogrn": null,
-    "focusHref": "https://focus.kontur.ru/trademarks?query=7707083893",
+    "focusHref": "https://newdb.net/trademarks?query=7707083893",
     "trademarks": [
       {
         "docNumber": "890123",
@@ -288,7 +288,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=intellectual_property&inn=77070
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=pravo_search&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=pravo_search&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -315,7 +315,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=pravo_search&inn=7707083893&tok
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=complex_by_passport&series=4510&number=123456&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=complex_by_passport&series=4510&number=123456&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -335,7 +335,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=complex_by_passport&series=4510
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=complex_by_inn&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=complex_by_inn&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -344,7 +344,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=complex_by_inn&inn=7707083893&t
   {
     "inn": "7707083893",
     "ogrn": "1027700132195",
-    "focusHref": "https://focus.kontur.ru/entity?query=7707083893",
+    "focusHref": "https://newdb.net/entity?query=7707083893",
     "UL": {
       "kpp": "773601001",
       "legalName": {
@@ -385,7 +385,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=complex_by_inn&inn=7707083893&t
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=fns_bo&inn=7712345678&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=fns_bo&inn=7712345678&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -394,7 +394,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fns_bo&inn=7712345678&token=YOU
   {
     "inn": "7712345678",
     "ogrn": "1157746102535",
-    "focusHref": "https://focus.kontur.ru/entity?query=7712345678",
+    "focusHref": "https://newdb.net/entity?query=7712345678",
     "buhForms": [
       {
         "year": 2024,
@@ -463,7 +463,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fns_bo&inn=7712345678&token=YOU
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=proverki_knm&inn=7712345678&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=proverki_knm&inn=7712345678&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -472,7 +472,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=proverki_knm&inn=7712345678&tok
   {
     "inn": "7712345678",
     "ogrn": "1037700000000",
-    "focusHref": "https://focus.kontur.ru/inspections?query=7712345678",
+    "focusHref": "https://newdb.net/inspections?query=7712345678",
     "inspections": [
       {
         "erpId": "77260061000218959930",
@@ -502,7 +502,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=proverki_knm&inn=7712345678&tok
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=contracts&inn=7712345678&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=contracts&inn=7712345678&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -511,7 +511,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=contracts&inn=7712345678&token=
   {
     "inn": "7712345678",
     "ogrn": "",
-    "focusHref": "https://focus.kontur.ru/purchases?query=7712345678",
+    "focusHref": "https://newdb.net/purchases?query=7712345678",
     "purchasesOfParticipant": [
       {
         "type": "44-ФЗ",
@@ -556,7 +556,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=contracts&inn=7712345678&token=
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=rnp&inn=7712345678&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=rnp&inn=7712345678&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -565,7 +565,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=rnp&inn=7712345678&token=YOUR_A
   {
     "inn": "7712345678",
     "ogrn": "",
-    "focusHref": "https://focus.kontur.ru/rnp?query=7712345678",
+    "focusHref": "https://newdb.net/rnp?query=7712345678",
     "records": [
       {
         "registryNumber": "24001234",
@@ -587,7 +587,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=rnp&inn=7712345678&token=YOUR_A
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=pledge_legal&inn=7712345678&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=pledge_legal&inn=7712345678&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -596,7 +596,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=pledge_legal&inn=7712345678&tok
   {
     "inn": "7712345678",
     "ogrn": "",
-    "focusHref": "https://focus.kontur.ru/pledges?query=7712345678",
+    "focusHref": "https://newdb.net/pledges?query=7712345678",
     "pledges": [
       {
         "notificationNumber": "2026-001-123456-001",
@@ -640,7 +640,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=pledge_legal&inn=7712345678&tok
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=leasing_fedresurs&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=leasing_fedresurs&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -649,7 +649,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=leasing_fedresurs&inn=770708389
   {
     "inn": "7707083893",
     "ogrn": "",
-    "focusHref": "https://focus.kontur.ru/lessee?query=7707083893",
+    "focusHref": "https://newdb.net/lessee?query=7707083893",
     "contracts": [
       {
         "number": "ЛЗ-10294/2024",
@@ -688,7 +688,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=leasing_fedresurs&inn=770708389
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=opensanctions&query=IVAN+IVANOV&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=opensanctions&query=IVAN+IVANOV&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -712,7 +712,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=opensanctions&query=IVAN+IVANOV
 
 **Запрос:**
 ```bash
-curl -X GET "https://api.newdb.net/v2/run?method=fns_msp&inn=7707083893&token=YOUR_API_TOKEN&format=kontur"
+curl -X GET "https://api.newdb.net/v2/run?method=fns_msp&inn=7707083893&token=YOUR_API_TOKEN&format=pokus"
 ```
 
 **Ответ:**
@@ -721,7 +721,7 @@ curl -X GET "https://api.newdb.net/v2/run?method=fns_msp&inn=7707083893&token=YO
   {
     "inn": "7707083893",
     "ogrn": "1027700132195",
-    "focusHref": "https://focus.kontur.ru/enterpriseSupport?query=7707083893",
+    "focusHref": "https://newdb.net/enterpriseSupport?query=7707083893",
     "supportMeasures": [
       {
         "supportForm": "Субсидия на возмещение затрат",
@@ -751,13 +751,13 @@ curl -X GET "https://api.newdb.net/v2/run?method=fns_msp&inn=7707083893&token=YO
 ## Тестовый контур Sandbox (бесплатное тестирование)
 
 
-Для отладки интеграции с форматом «Контур.Покус» без расхода тарифного баланса используйте эндпоинты Sandbox:
-* `GET https://api.newdb.net/test/v2/run?method={method}&inn={inn}&format=kontur`
-* `POST https://api.newdb.net/test/v2` с телом `{"method": "...", "params": {...}, "format": "kontur"}`
+Для отладки интеграции с форматом API v3 (`format=pokus`) без расхода тарифного баланса используйте эндпоинты Sandbox:
+* `GET https://api.newdb.net/test/v2/run?method={method}&inn={inn}&format=pokus`
+* `POST https://api.newdb.net/test/v2` с телом `{"method": "...", "params": {...}, "format": "pokus"}`
 
 Пример вызова в песочнице:
 ```bash
-curl -X GET "https://api.newdb.net/test/v2/run?method=egrul&inn=7707083893&format=kontur"
+curl -X GET "https://api.newdb.net/test/v2/run?method=egrul&inn=7707083893&format=pokus"
 ```
 
-В официальной [Postman-коллекции NewDB](https://github.com/newdb-api/newdb_postman) добавлена специальная папка **`07. Формат КОНТУР.ПОКУС (Pokus)`** со всеми готовыми примерами запросов.
+В официальной [Postman-коллекции NewDB](https://github.com/newdb-api/newdb_postman) добавлена специальная папка **`07. Формат API v3 (Pokus)`** со всеми готовыми примерами запросов.

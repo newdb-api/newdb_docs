@@ -23,8 +23,8 @@
   * [AI-интерпретация результатов (`ai_check`) и промпты](docs/ai_prompts.md)
   * [HTML/PDF-отчеты по комплексным проверкам](docs/reports.md)
   * [История запросов (Журнал)](docs/requests.md)
-  * [Совместимость с «ЗаЧестныйБизнес» (`format=zb`)](docs/compatibility-zachestnyibiznes.md)
-  * [Совместимость с «Контур.Фокус» (`format=kontur`)](docs/compatibility-kontur.md)
+  * [Формат совместимости ZB (`format=zb`)](docs/compatibility-zachestnyibiznes.md)
+  * [Формат совместимости API v3 (`format=pokus`)](docs/compatibility-kontur.md)
 * **Методы API по разделам:**
   1. [Физические лица (30 методов)](#1-физические-лица)
   2. [Юридические лица (15 методов)](#2-юридические-лица)

@@ -49,7 +49,7 @@ X-API-KEY: <your_token>
 
 ```json
 {
-  "token": "2f5c2f2d-7d46-4f5c-9c6f-1f4e8e7b9a31",
+  "token": "00000000-0000-4000-8000-000000000001",
   "balance": 9696
 }
 ```

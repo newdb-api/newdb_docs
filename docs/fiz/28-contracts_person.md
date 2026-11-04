@@ -24,7 +24,7 @@ POST `https://api.newdb.net/v2`
 > [!IMPORTANT]
 > Метод принимает **12-значный ИНН** физического лица или индивидуального предпринимателя (`innfiz` или `inn`).
 > 
-> Метод автоматически участвует в комплексных проверках физических лиц ([complex_by_passport](04-complex_by_passport.md), `complex_by_innfiz`) и формирует блок №30 (`zakupki`) в отчетах формата «ЗаЧестныйБизнес».
+> Метод автоматически участвует в комплексных проверках физических лиц ([complex_by_passport](04-complex_by_passport.md), `complex_by_innfiz`) и формирует блок №30 (`zakupki`) в отчетах формата ZB (`format=zb`).
 
 ## Связанные страницы
 
@@ -33,7 +33,7 @@ POST `https://api.newdb.net/v2`
 - [egrul_ip — Проверка статуса ИП в ЕГРИП](11-egrul_ip.md)
 - [self_employed — Статус самозанятого (НПД)](15-self_employed.md)
 - [rnp — Реестр недобросовестных поставщиков](../legal/10-rnp.md)
-- [Совместимость с ЗаЧестныйБизнес](../compatibility-zachestnyibiznes.md)
+- [Формат совместимости ZB (format=zb)](../compatibility-zachestnyibiznes.md)
 
 ## Когда использовать
 
@@ -106,7 +106,7 @@ X-API-KEY: `<your_token>`
 
 ---
 
-## Формат ЗаЧестныйБизнес (`format=zb`)
+## Формат ZB (`format=zb`)
 
 ```json
 {

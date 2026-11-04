@@ -279,7 +279,7 @@ on POST /newdb/webhook:
 
 Для получения списка всех ранее созданных проверок (заявок), их статусов и параметров используйте эндпоинт **`GET https://api.newdb.net/v2/requests`** (или алиас `GET /v2/history`).
 
-Поддерживается пагинация (`page`, `limit`), фильтрация и режим совместимости с форматом «ЗаЧестныйБизнес» (`/flcheck/data/list` или параметр `format=zb`).
+Поддерживается пагинация (`page`, `limit`), фильтрация и режим совместимости с форматом ZB (`/flcheck/data/list` или параметр `format=zb`).
 
 ```bash
 curl -X GET 'https://api.newdb.net/v2/requests?page=1&limit=20' \

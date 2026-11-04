@@ -38,7 +38,7 @@ POST `https://api.newdb.net/v2`
 - [rnp — Реестр недобросовестных поставщиков](10-rnp.md)
 - [fns_msp — Реестр субъектов МСП](11-fns_msp.md)
 - [proverki_knm — Проверки надзорных органов ЕРКНМ](12-proverki_knm.md)
-- [Совместимость с ЗаЧестныйБизнес](../compatibility-zachestnyibiznes.md)
+- [Формат совместимости ZB (format=zb)](../compatibility-zachestnyibiznes.md)
 
 ## Когда использовать
 
@@ -128,7 +128,7 @@ X-API-KEY: `<your_token>`
 
 ---
 
-## Формат ЗаЧестныйБизнес (`format=zb`)
+## Формат ZB (`format=zb`)
 
 При передаче параметра `format=zb` ответ возвращается в канонической структуре блока №30 «Участие в госзакупках»:
 

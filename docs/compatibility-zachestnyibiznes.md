@@ -1,16 +1,16 @@
 ---
-title: "Режим совместимости с форматом ЗАПРАВИЛЬНЫЙБИЗНЕС (ZB)"
-description: "Получение данных проверок NewDB в формате и структуре API ЗАПРАВИЛЬНЫЙБИЗНЕС (ZB) через параметр format=zb."
+title: "Режим совместимости с форматом ZB (format=zb)"
+description: "Получение данных проверок NewDB в формате и структуре ZB через параметр format=zb."
 canonical_url: https://newdb.net/docs/compatibility-zachestnyibiznes/
 ---
 
-# Режим совместимости с форматом «ЗАПРАВИЛЬНЫЙБИЗНЕС» (ZB)
+# Режим совместимости с форматом ZB (`format=zb`)
 
-Для клиентов, использующих интеграционные модули, CRM-коннекторы или клиентские библиотеки, рассчитанные на распространенную в РФ схему данных ZB («ЗАПРАВИЛЬНЫЙБИЗНЕС»), NewDB поддерживает **встроенный режим конвертации ответов на лету**.
+Для клиентов, использующих интеграционные модули, CRM-коннекторы или клиентские библиотеки, рассчитанные на схему данных `ZB` (`format=zb`), NewDB поддерживает **встроенный режим конвертации ответов на лету**.
 
 ---
 
-## Как включить формат «ЗАПРАВИЛЬНЫЙБИЗНЕС»
+## Как включить формат ZB (`format=zb`)
 
 Вы можете запросить ответ в формате ZB любым удобным способом:
 
@@ -47,7 +47,7 @@ canonical_url: https://newdb.net/docs/compatibility-zachestnyibiznes/
 
 ## Поддерживаемые методы и соответствие контрактам
 
-| Метод NewDB | Метод / раздел ZB («За честный бизнес») | Возвращаемая структура `body` | Описание |
+| Метод NewDB | Метод / раздел ZB | Возвращаемая структура `body` | Описание |
 | :--- | :--- | :--- | :--- |
 | `egrul` | `/card` (ЮЛ) | Объекты реквизитов ЮЛ (`ОГРН`, `ИНН`, `КПП`, `НаимЮЛПолн`, `Руководители`, `СумКап` и др.) | Полная карточка юридического лица по ЕГРЮЛ |
 | `egrul_ip` | `/card` (ИП) | Объекты реквизитов ИП (`ОГРНИП`, `ИННФЛ`, `ФИО`, `ДатаОГРН`, `НаимОКВЭД` и др.) | Карточка индивидуального предпринимателя по ЕГРИП |
@@ -542,9 +542,9 @@ curl -X GET "https://api.newdb.net/v2/run?method=contracts&inn=7712345678&token=
 
 ---
 
-## Эндпоинты проверки физлиц в стиле ЗЧБ (`/flcheck/data/*`)
+## Эндпоинты проверки физлиц в формате ZB (`/flcheck/data/*`)
 
-Для бесшовной миграции интеграций (включая фронтенды и бэкенды на базе API «ЗаЧестныйБизнес» / `flcheck`) NewDB предоставляет прямые эндпоинты совместимости:
+Для бесшовной миграции интеграций (включая фронтенды и бэкенды на базе контракта `flcheck` / `format=zb`) NewDB предоставляет прямые эндпоинты совместимости:
 
 ### 1. Создание проверки (`/flcheck/data/create`)
 ```bash
@@ -590,7 +590,7 @@ curl -X GET "https://api.newdb.net/flcheck/data/list?page=1&api_key=YOUR_KEY"
 ```bash
 curl -X GET "https://api.newdb.net/flcheck/data/report?fl_request_id=900000001&api_key=YOUR_KEY"
 ```
-Возвращает точный массив из 39 блоков ЗЧБ:
+Возвращает точный массив из 39 блоков отчета `flcheck`:
 `invalid_passport`, `inn_from_passport`, `mvd`, `terror`, `foreign_agent`, `fssp`, `general_jurisdiction`, `bankrupt`, `self_employed`, `bank_restrict`, `mass_leaders`, `mass_founders`, `court_arbitration`, `tax_deb`, `egrip`, `invalid_inn`, `signs`, `leasing`, `s_facts`, `region_inn`, `fsin`, `gibdd`, `gibdd_tax`, `cbr_rating`, `dirty_register`, `first_buisness`, `partners`, `contacts`, `msp`, `zakupki`, `unfair_supplier`, `measures_for_violation`, `disqual`, `no_corr_boss`, `no_corr_founder`, `region_buisness`, `egrul`, `fssp_company`, `pledge_person`.
 
 Каждый блок содержит канонический вид:
@@ -628,4 +628,4 @@ curl -X GET "https://api.newdb.net/flcheck/data/report?fl_request_id=900000001&a
 ```bash
 curl -X GET "https://api.newdb.net/test/v2/flcheck/data/report?fl_request_id=900000001"
 ```
-Запрос мгновенно вернет тестовый 39-блочный отчет физлица в формате ЗБ без списания реального баланса.
+Запрос мгновенно вернет тестовый 39-блочный отчет физлица в формате ZB без списания реального баланса.

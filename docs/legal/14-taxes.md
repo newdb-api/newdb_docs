@@ -26,7 +26,7 @@ POST `https://api.newdb.net/v2`
 | `method` | string | Да | Всегда `taxes` |
 | `inn` | string | Да | ИНН российского юридического лица, строго 10 цифр |
 | `country` | string | Нет | Код страны, по умолчанию `ru` |
-| `format` | string | Нет | `kontur` или `pokus` — ответ в структуре, эквивалентной `/api3/taxes` |
+| `format` | string | Нет | `pokus` — ответ в структуре, эквивалентной `/api3/taxes` |
 
 ## Пример запроса
 

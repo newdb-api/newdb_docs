@@ -83,7 +83,7 @@ X-API-KEY: <your_token>
 ```bash
 curl -X POST "https://api.newdb.net/v2" \
      -H "Content-Type: application/json" \
-     -H "X-API-KEY: 00000000-0000-4000-9000-000000000001" \
+     -H "X-API-KEY: YOUR_API_TOKEN" \
      -d '{
        "method": "fssp_company",
        "params": {
@@ -98,7 +98,7 @@ curl -X POST "https://api.newdb.net/v2" \
 
 ```json
 {
-  "requestId": "00000000-0000-4000-9000-000000000002",
+  "requestId": "00000000-0000-4000-9000-000000000001",
   "state": "complete",
   "results": {
     "fssp_company": {
