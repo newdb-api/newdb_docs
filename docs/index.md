@@ -25,8 +25,9 @@ meta:
 | **MCP-сервер для AI-агентов** | `https://api.newdb.net/mcp` | [Подключение Claude, Cursor, Windsurf и LLM по MCP](mcp.md) (протоколы `2026-07-28` и `2025-06-18`) |
 | **Официальные SDK** | `pip install newdb` / `npm i @newdb/sdk` / `composer require newdb/sdk` | [Клиентские библиотеки для Python, Node.js/TypeScript и PHP](sdk.md) |
 | **AI-интерпретация (`ai_check`)** | Параметр `"ai_check": true/false` | [Управление ИИ-интерпретацией и системные промпты](ai_prompts.md) |
+| **Личный кабинет и поддержка** | [@NewDBBot в Telegram](https://t.me/NewDBBot) | Получение токена `X-API-KEY`, баланс, управление аккаунтом и поддержка |
 
-## Аутентификация
+## Аутентификация и личный кабинет (`@NewDBBot`)
 
 Передавайте токен в заголовке `X-API-KEY` (для REST API) или `Authorization: Bearer <token>` (для MCP-сервера):
 
@@ -34,7 +35,8 @@ meta:
 X-API-KEY: <your_token>
 ```
 
-Для получения токена напишите на `access@newdb.net`.
+> [!TIP]
+> **Личный кабинет и техподдержка в Telegram:** подключите официального бота **[@NewDBBot](https://t.me/NewDBBot)** для получения и управления API-токеном, контроля баланса, запуска проверок и связи с поддержкой (или напишите на `access@newdb.net`).
 
 ## Проверка баланса
 

@@ -3,6 +3,7 @@
 [![Docs](https://img.shields.io/badge/Docs-newdb.net%2Fdocs-blue)](https://newdb.net/docs/)
 [![Swagger UI](https://img.shields.io/badge/Swagger_UI-OpenAPI_3.1-85EA2D?logo=swagger&logoColor=black)](https://newdb.net/swagger/)
 [![MCP Server](https://img.shields.io/badge/MCP-api.newdb.net%2Fmcp-7C3AED)](docs/mcp.md)
+[![Telegram Bot](https://img.shields.io/badge/Telegram-%40NewDBBot-26A5E4?logo=telegram&logoColor=white)](https://t.me/NewDBBot)
 [![PyPI](https://img.shields.io/badge/PyPI-newdb-3776AB?logo=python&logoColor=white)](https://github.com/newdb-api/newdb-python)
 [![npm](https://img.shields.io/badge/npm-%40newdb%2Fsdk-CB3837?logo=npm&logoColor=white)](https://github.com/newdb-api/newdb-node)
 [![Packagist](https://img.shields.io/badge/Composer-newdb%2Fsdk-F28D1A?logo=php&logoColor=white)](https://github.com/newdb-api/newdb-php)
@@ -43,6 +44,17 @@
 | **Проверка баланса** | `GET https://api.newdb.net/v2/balance` | `X-API-KEY: <YOUR_TOKEN>` |
 | **Swagger UI** | [https://newdb.net/swagger/](https://newdb.net/swagger/) | Кнопка **Authorize** (`X-API-KEY`) |
 | **MCP Server (JSON-RPC 2.0)** | `POST https://api.newdb.net/mcp` | `Authorization: Bearer <YOUR_TOKEN>` |
+| **Личный кабинет и поддержка (Telegram)** | [@NewDBBot](https://t.me/NewDBBot) | Получение API-токена, управление балансом, личный кабинет и техподдержка |
+
+---
+
+## Личный кабинет и поддержка — `@NewDBBot`
+
+Официальный Telegram-бот **[@NewDBBot](https://t.me/NewDBBot)** — единая точка для подключения и управления аккаунтом NEWDB:
+
+* **Личный кабинет:** выпуск и управление API-токенами (`X-API-KEY`), проверка и пополнение баланса, контроль расхода по проверкам.
+* **Быстрые проверки и отчёты:** запуск проверок физлиц, компаний и имущества прямо из Telegram с получением готовых HTML/PDF-отчётов и уведомлений.
+* **Техническая поддержка:** оперативная связь с командой поддержки по вопросам интеграции API, SDK, MCP и тарифов (также по почте `access@newdb.net`).
 
 ---
 

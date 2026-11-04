@@ -42,7 +42,7 @@ Authorization: Bearer <YOUR_NEWDB_API_KEY>
 Content-Type: application/json
 ```
 
-Токен автоматически пробрасывается во все вызовы инструментов (`newdb_run_sync`, `newdb_submit_request`, `newdb_get_result`, `newdb_balance`), если в аргументах вызова не указан отдельный параметр `token`.
+Токен автоматически пробрасывается во все вызовы инструментов (`newdb_run_sync`, `newdb_submit_request`, `newdb_get_result`, `newdb_balance`), если в аргументах вызова не указан отдельный параметр `token`. Получить токен, проверить баланс и обратиться в техподдержку можно в личном кабинете через Telegram-бот **[@NewDBBot](https://t.me/NewDBBot)**.
 
 ---
 
