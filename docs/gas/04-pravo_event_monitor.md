@@ -196,6 +196,7 @@ X-API-KEY: <your_token>
               "case_url": "http://kgvs.klg.sudrf.ru/modules.php?name=sud_delo&srv_num=1&name_op=case&case_id=100000002...",
               "case_number": "ДЕЛО № 2-0000/2025 ~ М-0000/2025",
               "fields": [
+                {"name": "Судья", "value": "Иванов И.И."},
                 {"name": "Категория дела", "value": "О взыскании сумм по договору займа"}
               ],
               "events": [

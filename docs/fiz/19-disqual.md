@@ -54,6 +54,8 @@ X-API-KEY: <your_token>
       "position": "ДИРЕКТОР",
       "offence": "Ч.5 СТ. 14.25 КОАП РФ",
       "protocol_authority": "ИФНС РОССИИ № 1 ПО Г. МОСКВЕ",
+      "judge_name": "ИВАНОВА И. И.",
+      "judge_position": "МИРОВОЙ СУДЬЯ",
       "duration": "1 г 0 м 0 д",
       "start_date": "01.02.2026",
       "end_date": "31.01.2027",
@@ -89,6 +91,7 @@ X-API-KEY: <your_token>
 | `organization`, `position` | Организация и должность из записи ФНС |
 | `offence` | Квалификация правонарушения |
 | `protocol_authority` | Орган, составивший протокол |
+| `judge_name`, `judge_position` | ФИО и должность судьи |
 | `duration` | Срок дисквалификации, текст источника |
 | `start_date`, `end_date` | Начало и окончание дисквалификации |
 | `source_updated_at` | Дата формирования сведений источника, не время API-запроса |
