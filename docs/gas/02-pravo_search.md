@@ -176,7 +176,6 @@ X-API-KEY: YOUR_TOKEN
             "case_url": "http://zhigulevsky.sam.sudrf.ru/modules.php?name=sud_delo&srv_num=1&name_op=case&case_id=100000001&case_uid=00000000-0000-4000-8000-000000000301&delo_id=1540005&new=",
             "case_info": "КАТЕГОРИЯ: Споры, связанные с имущественными правами...",
             "court_url": "http://zhigulevsky.sam.sudrf.ru",
-            "judge_name": "Петрова А.А.",
             "case_number": "2-1234/2025",
             "region_code": "63",
             "region_name": "Самарская область",

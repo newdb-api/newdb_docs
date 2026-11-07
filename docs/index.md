@@ -126,7 +126,7 @@ X-API-KEY: <your_token>
 ### 4. [ГАС Правосудие](gas/index.md) (4 метода)
 
 - [pravo_cases_details](gas/01-pravo_cases_details.md) — получение деталей судебного дела по `case_id`
-- [pravo_search](gas/02-pravo_search.md) — поиск судебных дел по участникам, номеру, судье и категории
+- [pravo_search](gas/02-pravo_search.md) — поиск судебных дел по участникам, номеру и категории
 - [act_text_search](gas/03-act_text_search.md) — полнотекстовый поиск по текстам судебных актов СОЮ
 - [pravo_event_monitor](gas/04-pravo_event_monitor.md) — онлайн-мониторинг судебного дела СОЮ / Мосгорсуда (`snapshot` + `delta`)
 
